@@ -1,4 +1,5 @@
-const BASE = 'http://localhost:5000/api';
+// Purani line: const BASE = 'http://localhost:5000/api';
+const BASE = `${import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000'}/api`;
 
 export const api = async (path, { method = 'GET', body, token } = {}) => {
   const res = await fetch(BASE + path, {

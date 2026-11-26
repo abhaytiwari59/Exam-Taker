@@ -9,7 +9,8 @@ export function SocketProvider({ children }) {
   const [live, setLive] = useState(false);
 
   useEffect(() => {
-    const s = io('http://localhost:5000', { transports: ['websocket', 'polling'] });
+// Purani line: const s = io('http://localhost:5000', { transports: ['websocket', 'polling'] });
+const s = io(import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000', { transports: ['websocket', 'polling'] });
     setSocket(s);
 
     s.on('connect', () => setLive(true));
